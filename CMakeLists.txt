@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.20)
+project(DopplerCafe LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+include(FetchContent)
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(raylib URL https://github.com/raysan5/raylib/archive/refs/tags/5.5.tar.gz)
+FetchContent_MakeAvailable(raylib)
+add_executable(cafe main.cpp)
+target_link_libraries(cafe PRIVATE raylib)
+add_custom_command(TARGET cafe POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+  "${CMAKE_CURRENT_SOURCE_DIR}/tone.wav" "$<TARGET_FILE_DIR:cafe>/tone.wav")
